@@ -92,10 +92,11 @@
   @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
 
   /* gallery */
-  .gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px;
+  .gallery { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px;
     margin: 0 calc(50% - 50vw); padding-left: max(22px, calc(50vw - 518px)); scrollbar-width: none; }
   .gallery::-webkit-scrollbar { display: none; }
-  .gallery img { width: 250px; height: auto; flex: none; border-radius: 22px; scroll-snap-align: center; box-shadow: 0 12px 34px rgba(0,0,0,.14); }
+  @media (max-width: 560px) { .gallery img { height: 440px; } }
+  .gallery img { height: 520px; width: auto !important; max-width: none; flex: none; border-radius: 22px; scroll-snap-align: center; box-shadow: 0 12px 34px rgba(0,0,0,.14); }
 
   /* privacy */
   .privacy { background: var(--card); border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
@@ -225,12 +226,12 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="gallery" aria-label="Screenshots">
+      <img data-img="duo-fuel" alt="" width="1400" height="985">
       <img data-img="1" alt="" width="640" height="1391">
       <img data-img="2" alt="" width="640" height="1391">
       <img data-img="3" alt="" width="640" height="1391">
       <img data-img="4" alt="" width="640" height="1391">
       <img data-img="5" alt="" width="640" height="1391">
-      <img data-img="duo-fuel" alt="" width="1400" height="985" style="width:500px">
     </div>
   </div>
 </section>

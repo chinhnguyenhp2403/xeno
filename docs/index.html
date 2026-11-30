@@ -116,6 +116,19 @@
   .pro .cols ul { margin: 0; padding-left: 18px; }
   @media (max-width: 680px) { .pro { padding: 28px; } .pro .cols { grid-template-columns: 1fr; } }
 
+
+  /* widgets */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .split .frame { border-radius: 36px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.18); max-width: 440px; justify-self: center; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .ticks li { background: var(--card); border-radius: 16px; padding: 14px 18px; }
+  .ticks strong { display: block; }
+  .ticks span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+  .pro-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .pro-grid img { border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25); max-width: 300px; justify-self: center; }
+  @media (max-width: 760px) { .pro-grid { grid-template-columns: 1fr; } }
+
   /* faq */
   details { background: var(--card); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
   summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -136,6 +149,7 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="app-icon.png" alt="">Xeno</a>
     <a class="link" href="#duo">iPhone Duo</a>
+    <a class="link" href="#widgets">Widgets</a>
     <a class="link" href="#features"><span lang="vi">Tính năng</span><span lang="en">Features</span></a>
     <a class="link" href="#support"><span lang="vi">Hỗ trợ</span><span lang="en">Support</span></a>
     <div class="langswitch" role="group" aria-label="Language">
@@ -189,6 +203,27 @@
         <span lang="vi">Dễ chạm bằng ngón cái khi cầm ngang.</span><span lang="en">Easy to reach with your thumb.</span></div>
       <div><strong lang="vi">Chuyển mượt</strong><strong lang="en">Seamless switching</strong>
         <span lang="vi">Gập hay mở, bạn vẫn ở đúng chỗ đang xem.</span><span lang="en">Fold or unfold and stay right where you were.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="widgets" style="padding-top:40px">
+  <div class="wrap split">
+    <div class="frame"><img data-img="widget" alt="Xeno widget on the Home Screen" loading="lazy" width="800" height="945"></div>
+    <div>
+      <p class="eyebrow"><span lang="vi">Mới trong 1.1</span><span lang="en">New in 1.1</span></p>
+      <h2><span lang="vi">Widget. Liếc là biết.</span><span lang="en">Widgets. One glance.</span></h2>
+      <p class="lead" style="margin-bottom:24px"><span lang="vi">Không cần mở app vẫn biết xe sắp đến hạn gì và tháng này đã tiêu bao nhiêu.</span><span lang="en">Know what's due next and what you've spent this month — without opening the app.</span></p>
+      <ul class="ticks">
+        <li><strong lang="vi">Sắp tới</strong><strong lang="en">What's next</strong>
+          <span lang="vi">Đăng kiểm, phí đường bộ, thay dầu — còn bao nhiêu ngày, bao nhiêu km.</span><span lang="en">Inspection, road fee, oil change — days or kilometers left.</span></li>
+        <li><strong lang="vi">Chi tiêu tháng này</strong><strong lang="en">This month's spending</strong>
+          <span lang="vi">Tổng tiền xăng, sạc, bảo dưỡng và chi phí khác.</span><span lang="en">Fuel, charging, maintenance and other costs, totaled.</span></li>
+        <li><strong lang="vi">Thêm nhanh một chạm</strong><strong lang="en">One-tap quick add</strong>
+          <span lang="vi">Chạm nút trên widget là vào thẳng màn hình đổ xăng hay bảo dưỡng.</span><span lang="en">Tap a button on the widget to jump straight into a refuel or service entry.</span></li>
+        <li><strong lang="vi">Nhiều kích cỡ, cả màn hình khoá</strong><strong lang="en">Every size, Lock Screen too</strong>
+          <span lang="vi">Nhỏ, vừa, lớn trên màn hình chính; tròn, chữ nhật, dòng chữ trên màn hình khoá. Miễn phí.</span><span lang="en">Small, medium and large on the Home Screen; circular, rectangular and inline on the Lock Screen. Free.</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -257,6 +292,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pro">
+      <div class="pro-grid"><div>
       <h2>Xeno Pro</h2>
       <p><span lang="vi">Xeno miễn phí cho việc ghi chép hằng ngày. Xeno Pro dành cho ai muốn nhiều hơn — trả theo tháng, theo năm hoặc mua một lần.</span><span lang="en">Xeno is free for everyday logging. Xeno Pro is for when you want more — monthly, yearly or a one-time purchase.</span></p>
       <div class="cols">
@@ -272,6 +308,9 @@
             <li lang="vi">Báo cáo lịch sử xe dạng PDF</li><li lang="en">PDF vehicle history report</li>
             <li lang="vi">Người dùng từ bản 1.0 được tặng Pro</li><li lang="en">Pro is free for everyone who joined in 1.0</li>
           </ul></div>
+      </div>
+      </div>
+      <img data-img="pro" alt="Xeno Pro" loading="lazy" width="640" height="1391">
       </div>
     </div>
   </div>

@@ -95,7 +95,7 @@ addEventListener('message',m=>{const d=m.data,toi=khung.toi&&m.source===khung.to
  else if(may){if(d.k==='day')lenh('toi',{lenh:'day',n:d.n});if(d.k==='het')bao(d.w?1:0,d.vi)}});
 /* ---------- Kết nối: hai trình duyệt nối thẳng, máy chủ PeerJS chỉ giúp tìm nhau ---------- */
 const TT='banbi-hemnho-',thu=location.hostname==='localhost'&&new URLSearchParams(location.search).get('may');
-const cau=()=>({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]},...(thu&&{host:'127.0.0.1',port:+thu,path:'/'})});
+const cau=()=>({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},/* trạm trung chuyển công cộng của PeerJS, dùng khi hai mạng không nối thẳng được */{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478?transport=tcp'],username:'peerjs',credential:'peerjsp'}]},...(thu&&{host:'127.0.0.1',port:+thu,path:'/'})});
 const gui=o=>{if(noi?.open)noi.send(o)};
 function dong(){huy();const p=peer,c=noi;peer=noi=null;try{c?.close()}catch{}try{p?.destroy()}catch{}}
 const LOI={'peer-unavailable':'Không thấy phòng này. Kiểm tra lại mã, và nhớ người tạo phòng phải còn mở trang.',network:'Mất mạng, hoặc mạng ở đây chặn kết nối. Thử lại hoặc đổi sang mạng khác.','browser-incompatible':'Trình duyệt này không hỗ trợ đấu online. Thử Chrome, Safari hoặc Edge bản mới.'};

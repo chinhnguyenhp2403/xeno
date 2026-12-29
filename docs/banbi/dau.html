@@ -25,6 +25,7 @@ button:disabled{opacity:.5}
 .ten.nguy span:not(.ti){color:#ff9d8a;opacity:1}
 #toiTen{border-bottom:3px solid #4fc07a}#banTen{border-bottom:3px solid #ff7a5c}
 #thoat{position:absolute;min-height:36px;padding:0 12px;font-size:15px;box-shadow:none;background:#1d5058}
+#san:not(.hep) #toiTen{padding-left:86px}
 /* điện thoại dọc: sân đối thủ thu nhỏ trên cùng */
 .hep .ten{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;border:0!important;background:none;padding:6px 6px 0}
 .hep .ten .ti{margin:2px 0 0}
@@ -73,7 +74,7 @@ const hen=(f,ms)=>{const t=setTimeout(f,ms);gio.push(t);return t},huy=()=>{gio.f
 function bay(){
  const w=innerWidth,h=innerHeight,rong=w>=640&&w>h*.95,S=$('san'),d=(e,x,y,W,H)=>Object.assign(e.style,{left:x+'px',top:y+'px',width:W+'px',height:H+'px'});S.classList.toggle('hep',!rong);
  const T=$('thoat').style;
- if(rong){const t=h<520?36:46,m=Math.floor(w/2);d($('toiTen'),0,0,m-2,t);d($('banTen'),m+2,0,w-m-2,t);d($('oToi'),0,t,m-2,h-t);d($('oBan'),m+2,t,w-m-2,h-t);T.left='10px';T.right='';T.top='';T.bottom='10px';for(const k of['toi','ban'])if(khung[k])Object.assign(khung[k].style,{width:'100%',height:'100%',transform:''})}
+ if(rong){const t=h<520?36:46,m=Math.floor(w/2);d($('toiTen'),0,0,m-2,t);d($('banTen'),m+2,0,w-m-2,t);d($('oToi'),0,t,m-2,h-t);d($('oBan'),m+2,t,w-m-2,h-t);T.left='6px';T.right='';T.bottom='';T.top=(t-(t<40?30:36))/2+'px';for(const k of['toi','ban'])if(khung[k])Object.assign(khung[k].style,{width:'100%',height:'100%',transform:''})}
  else{/* sân mình cần cao chừng 1,56 lần bề ngang */const t=Math.round(Math.max(122,Math.min(170,h-w*1.8))),W=Math.round(t*.63),c=Math.round((w-W)/2);
   d($('oBan'),c,0,W,t);d($('toiTen'),0,0,c,t);d($('banTen'),c+W,0,w-c-W,t);d($('oToi'),0,t,w,h-t);T.left='6px';T.right='';T.bottom='';T.top=t-40+'px';
   if(khung.toi)Object.assign(khung.toi.style,{width:'100%',height:'100%',transform:''});if(khung.ban){const k=W/376;Object.assign(khung.ban.style,{width:'376px',height:Math.round(t/k)+'px',transform:`scale(${k})`})}}}
@@ -164,7 +165,7 @@ function sanh(loi){
  const o=el('input',{inputMode:'numeric',maxLength:4,placeholder:'Mã phòng','aria-label':'Mã phòng 4 số',autocomplete:'off'}),f=el('form',{class:'vao',onsubmit:e=>{e.preventDefault();vaoPhong(o.value)}},o,el('button',{class:'do',textContent:'Vào'}));
  veHop(false,el('h1',{textContent:'Thi đấu Bắn Bi'}),...(loi?[el('p',{class:'loi',role:'alert',textContent:loi})]:[]),el('p',{textContent:'Hai người cùng một ván, cùng túi bi. Dọn sạch trước là thắng, đồ chạm ban công là thua. Một lượt vỡ từ 5 món thì đẩy thêm hàng sang bên kia.'}),
   el('div',{class:'the'},el('h2',{textContent:'Đấu với bạn'}),nut('Tạo phòng',taoPhong,1),f),nut('Đấu với máy',dauMay),el('div',{class:'duoi'},el('a',{href:'index.html',textContent:'Chơi một mình'})))}
-$('thoat').onclick=()=>{const b=$('thoat');if(!b.dataset.c){b.dataset.c=1;b.textContent='Bấm lại để thoát';setTimeout(()=>{delete b.dataset.c;b.textContent='Thoát'},2500);return}delete b.dataset.c;b.textContent='Thoát';dong();sanh()};
+$('thoat').onclick=()=>{const b=$('thoat');if(!b.dataset.c){b.dataset.c=1;b.textContent='Bấm lại để thoát';b.style.zIndex=3;setTimeout(()=>{delete b.dataset.c;b.textContent='Thoát'},2500);return}delete b.dataset.c;b.textContent='Thoát';dong();sanh()};
 addEventListener('beforeunload',()=>dong());
 self.dau={v:()=>van,khung:()=>khung,ti:()=>ti,noi:()=>noi};
 bay();const h=location.hash.slice(1);if(/^\d{4}$/.test(h))vaoPhong(h);else sanh()

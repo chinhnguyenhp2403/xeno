@@ -41,6 +41,9 @@ button:disabled{opacity:.5}
 .vao{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .vao input{background:#fff;color:var(--deep);border:3px solid #c98a3c;font-size:24px;font-weight:800;letter-spacing:.2em;text-align:center;padding:0 8px}
 .vao input::placeholder{letter-spacing:0;font-size:17px;color:#5c7378;font-weight:600}
+.tn{display:grid;gap:4px;font-weight:800}
+.tn input{width:100%;background:#fff;color:var(--deep);border:3px solid #c98a3c;font-size:20px;font-weight:800;user-select:text;-webkit-user-select:text}
+.tn input::placeholder{color:#5c7378;font-weight:600}
 .ma{font-size:64px;line-height:1;font-weight:800;letter-spacing:.12em;text-align:center;padding:8px 0 0 .12em;color:var(--red);user-select:text;-webkit-user-select:text}
 .loi{background:#7c1f18;border-radius:12px;padding:10px 14px}
 .dem{font-size:min(38vw,200px);line-height:1;font-weight:800;color:var(--sun);text-shadow:0 8px 0 #7a4a08;text-align:center}
@@ -64,9 +67,9 @@ const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=document.create
 /* ---------- Tên người chơi: dùng tên đã có ở bản chơi một mình ---------- */
 const NA=['Nghé','Cò','Sóc','Rùa','Cua','Dế','Ong','Voi','Cáo','Nai','Thỏ','Mèo','Gấu','Bống','Vẹt','Hổ','Nhím','Sáo','Ếch','Tôm','Cún','Hươu','Vịt'],NB=['Nhanh Nhẹn','Vui Vẻ','Lanh Lợi','Tinh Anh','Chăm Chỉ','Dũng Cảm','Khéo Tay','Mơ Mộng','Bền Bỉ','Hiền Lành','Tò Mò','Thông Thái','Rực Rỡ','Tí Hon'];
 const kho={doc(k){try{return localStorage.getItem(k)}catch{return null}},ghi(k,v){try{localStorage.setItem(k,v)}catch{}}},boc=a=>a[Math.floor(Math.random()*a.length)];
-let ten=kho.doc('banbi-ten')||'';if(!ten)try{ten=JSON.parse(kho.doc('banbi1')).prog.name.replace(/ \d+$/,'')}catch{}
+let ten=kho.doc('banbi-ten')||'';const daDat=!!ten;if(!ten)try{ten=JSON.parse(kho.doc('banbi1')).prog.name.replace(/ \d+$/,'')}catch{}
 if(!ten)ten=boc(NA)+' '+boc(NB);
-const gonTen=t=>String(t??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,22)||'Đối thủ';ten=gonTen(ten);
+const gonTen=t=>String(t??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,22)||'Đối thủ';ten=gonTen(ten);const boTen=ten;
 /* ---------- Trạng thái ---------- */
 let peer=null,noi=null,chu=false,may=false,tenBan='',van=null,ti=[0,0],lai=[false,false],khung={},cuoi=0,gio=[],cho=null,lan=0;
 const hen=(f,ms)=>{const t=setTimeout(f,ms);gio.push(t);return t},huy=()=>{gio.forEach(clearTimeout);gio=[]};
@@ -160,14 +163,14 @@ function phongCho(ma){
  const u=location.origin+location.pathname+'#'+ma,b=nut('Sao chép link mời',async()=>{try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:'Bắn Bi',text:'Vào đấu Bắn Bi với tôi, phòng '+ma,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Đã sao chép'}}catch(e){if(e.name!=='AbortError'){b.replaceWith(el('p',{textContent:u,style:'user-select:text;-webkit-user-select:text;word-break:break-all'}))}}},1);
  veHop(false,el('h1',{textContent:'Đợi đối thủ'}),el('div',{class:'the'},el('h2',{textContent:'Mã phòng'}),el('div',{class:'ma',textContent:ma}),b),el('p',{textContent:'Gửi link hoặc đọc mã cho người kia. Giữ trang này mở, có người vào là bắt đầu.'}),nut('Hủy phòng',()=>{dong();sanh()}))}
 function dauMay(){dong();lan++;chu=false;may=true;tenBan='Máy';ti=[0,0];van=null;moiVan()}
-function sanh(loi){
+function sanh(loi,maSan){
  huy();van=null;tenBan='';may=false;khung={};$('oToi').replaceChildren();$('oBan').replaceChildren();if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- const o=el('input',{inputMode:'numeric',maxLength:4,placeholder:'Mã phòng','aria-label':'Mã phòng 4 số',autocomplete:'off'}),f=el('form',{class:'vao',onsubmit:e=>{e.preventDefault();vaoPhong(o.value)}},o,el('button',{class:'do',textContent:'Vào'}));
+ const o=el('input',{inputMode:'numeric',maxLength:4,placeholder:'Mã phòng','aria-label':'Mã phòng 4 số',autocomplete:'off',value:maSan||''}),t=el('input',{maxLength:22,placeholder:boTen,value:ten,autocomplete:'nickname',enterKeyHint:'done',oninput:()=>{ten=t.value.trim()?gonTen(t.value):boTen;kho.ghi('banbi-ten',ten)},onkeydown:e=>{if(e.key==='Enter')maSan?vaoPhong(o.value):t.blur()}}),f=el('form',{class:'vao',onsubmit:e=>{e.preventDefault();vaoPhong(o.value)}},o,el('button',{class:'do',textContent:'Vào'}));
  veHop(false,el('h1',{textContent:'Thi đấu Bắn Bi'}),...(loi?[el('p',{class:'loi',role:'alert',textContent:loi})]:[]),el('p',{textContent:'Hai người cùng một ván, cùng túi bi. Dọn sạch trước là thắng, đồ chạm ban công là thua. Một lượt vỡ từ 5 món thì đẩy thêm hàng sang bên kia.'}),
-  el('div',{class:'the'},el('h2',{textContent:'Đấu với bạn'}),nut('Tạo phòng',taoPhong,1),f),nut('Đấu với máy',dauMay),el('div',{class:'duoi'},el('a',{href:'index.html',textContent:'Chơi một mình'})))}
+  el('div',{class:'the'},el('label',{class:'tn'},'Tên của bạn',t)),el('div',{class:'the'},el('h2',{textContent:maSan?'Bạn được mời vào phòng '+maSan:'Đấu với bạn'}),...(maSan?[nut('Vào đấu',()=>vaoPhong(maSan),1)]:[nut('Tạo phòng',taoPhong,1),f])),maSan?nut('Về sảnh',()=>sanh()):nut('Đấu với máy',dauMay),el('div',{class:'duoi'},el('a',{href:'index.html',textContent:'Chơi một mình'})))}
 $('thoat').onclick=()=>{const b=$('thoat');if(!b.dataset.c){b.dataset.c=1;b.textContent='Bấm lại để thoát';b.style.zIndex=3;setTimeout(()=>{delete b.dataset.c;b.textContent='Thoát'},2500);return}delete b.dataset.c;b.textContent='Thoát';dong();sanh()};
 addEventListener('beforeunload',()=>dong());
 self.dau={v:()=>van,khung:()=>khung,ti:()=>ti,noi:()=>noi};
-bay();const h=location.hash.slice(1);if(/^\d{4}$/.test(h))vaoPhong(h);else sanh()
+bay();const h=location.hash.slice(1);if(/^\d{4}$/.test(h)){if(daDat)vaoPhong(h);else sanh('',h)}else sanh()
 }
 </script></body></html>
